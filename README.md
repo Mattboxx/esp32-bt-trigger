@@ -122,7 +122,7 @@ rewrites them in a second without touching the pairing.
 ## Quick start
 
 1. **Flash:** open the [web installer](https://mattboxx.github.io/esp32-bt-trigger/), click **Connect**, choose your settings, click **Install**.
-2. **Pair (once):** iPhone → **Settings → Bluetooth** → tap your device under *Other Devices*. No PIN.
+2. **Pair (once):** on recent iOS, go to **Settings → Accessibility → Touch → AssistiveTouch → On**, then **Devices → Bluetooth Devices** and tap your board. No PIN — you can switch AssistiveTouch back off afterwards. *(A Bluetooth mouse no longer shows under Settings → Bluetooth on the iPhone; it still does on iPad, Mac and older iOS.)*
 3. **Automate:** **Shortcuts → Automation → + → Bluetooth** → choose your device →
    **Is Connected** → **Run Immediately** → add your actions.
 
@@ -169,8 +169,12 @@ the precompiled Arduino libraries. The first build downloads the SDK and is slow
 
 ## Troubleshooting
 
-- **Not in the Bluetooth list:** the device is probably already paired to another
-  phone or the pairing window has closed. Power-cycle it, or hold the reset button 5 s.
+- **Not under Settings → Bluetooth on the iPhone:** recent iOS (26/27) no longer lists
+  a Bluetooth *mouse* there. Pair it from **Settings → Accessibility → Touch →
+  AssistiveTouch → Devices → Bluetooth Devices** instead. It still shows in the normal
+  Bluetooth list on iPad, Mac and older iOS.
+- **Not showing up to pair at all:** the device is probably already paired to another
+  phone, or the pairing window has closed. Power-cycle it, or hold the reset button 5 s.
 - **Paired but the automation doesn't run:** in Shortcuts, make sure the automation
   is set to **Run Immediately** and the device is selected in the Bluetooth trigger.
 - **After re-flashing it won't connect:** on the iPhone tap the device → *Forget This
