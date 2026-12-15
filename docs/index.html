@@ -119,7 +119,7 @@
     <h2>How it works</h2>
     <ol class="steps">
       <li><b>Flash</b><span>Plug the board into your computer, choose a name and options below, click Install.</span></li>
-      <li><b>Pair once</b><span>iPhone → Settings → Bluetooth → tap your device. No PIN.</span></li>
+      <li><b>Pair once</b><span>On recent iOS, pair from <b>AssistiveTouch → Devices → Bluetooth Devices</b> (a mouse no longer shows under Settings → Bluetooth). No PIN.</span></li>
       <li><b>Automate</b><span>Shortcuts → Automation → Bluetooth → your device → "Is Connected" → add actions → Run Immediately.</span></li>
     </ol>
     <p class="note">The board appears as a <b>mouse that never moves</b>. iOS treats it like any other Bluetooth accessory,
@@ -317,7 +317,7 @@
     <div id="done" class="alert ok" hidden>
       <b>Done! Your trigger is running.</b>
       <ol>
-        <li>iPhone → <b>Settings → Bluetooth</b> → tap <b id="done-name">ESP32-BT-Trigger</b> under <i>Other Devices</i>.</li>
+        <li>On the iPhone: <b>Settings → Accessibility → Touch → AssistiveTouch → On</b>, then <b>Devices → Bluetooth Devices</b> → tap <b id="done-name">ESP32-BT-Trigger</b> to pair. No PIN; turn AssistiveTouch back off after if you like.</li>
         <li><b>Shortcuts → Automation → + → Bluetooth</b> → choose it → <b>Is Connected</b> → <b>Run Immediately</b>.</li>
       </ol>
       <p id="done-pin" hidden>Pin trigger: it stays visible until your iPhone is paired. After that it connects <b>only while the pin is active</b>, so test it by closing the switch / pressing the button.</p>
@@ -337,9 +337,11 @@
         <h3>1 · Pair (once)</h3>
         <ol>
           <li>Power the board (LED blinks fast = ready to pair).</li>
-          <li><b>Settings → Bluetooth</b>, tap your device under <i>Other Devices</i>.</li>
-          <li>It moves to <i>My Devices</i>. That's it, no code.</li>
+          <li><b>Settings → Accessibility → Touch → AssistiveTouch</b> → turn it <b>On</b>.</li>
+          <li>Still there: <b>Devices → Bluetooth Devices</b> → tap your board to pair. No PIN.</li>
+          <li>Done — you can turn AssistiveTouch back off, the pairing stays.</li>
         </ol>
+        <small class="hint">Recent iOS lists a Bluetooth mouse only under AssistiveTouch, not in Settings → Bluetooth. On iPad, Mac and older iOS it's in the normal Bluetooth list.</small>
       </div>
       <div class="card">
         <h3>2 · Create the automation</h3>
@@ -384,6 +386,8 @@ esptool.py --port &lt;PORT&gt; write_flash 0x0 bt-trigger-esp32.factory.bin</cod
       <p>Yes. Several phones can pair. The board calls back the last one that was connected first, then the others. Only one is connected at a time.</p></details>
     <details><summary>Is it private / secure?</summary>
       <p>Nothing leaves your phone: no account, no internet, no app. The firmware sends no input at all. Use the <i>pairing window</i> option if you don't want strangers to see or pair the device.</p></details>
+    <details><summary>It doesn't show up under Settings → Bluetooth on my iPhone</summary>
+      <p>Recent iOS (26/27) no longer lists a Bluetooth <b>mouse</b> in <i>Settings → Bluetooth</i>. Pair it from <b>Settings → Accessibility → Touch → AssistiveTouch → Devices → Bluetooth Devices</b> instead; once paired you can turn AssistiveTouch back off. It still appears in the normal Bluetooth list on iPad, Mac and older iOS. (Thanks to the hardware report in <a href="https://github.com/Mattboxx/esp32-bt-trigger/issues/12">#12</a>.)</p></details>
     <details><summary>How do I re-pair or reset it?</summary>
       <p>Hold the configured button for 5 seconds (LED flashes red/fast), or reinstall with "Forget paired phones" ticked. Then on the iPhone, tap the device → <i>Forget This Device</i> and pair again.</p></details>
     <details><summary>Can I change the settings later?</summary>
